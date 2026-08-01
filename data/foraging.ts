@@ -1,0 +1,278 @@
+export interface ForageItem {
+  name: string;
+  category: "Crops/Berry" | "Fruit" | "Bug/Special";
+  seasons: string[];
+  area: string;
+  landmark: string;
+  price: number;
+  respawnDays: string;
+  note: string;
+  image: string;
+}
+
+export const foragingBySeasonData: { [key: string]: ForageItem[] } = {
+  Spring: [
+    {
+      name: "Green Herb",
+      category: "Crops/Berry",
+      seasons: ["Spring", "Summer", "Fall", "Winter"],
+      area: "Supermarket, Flower Shop, Pike Mountain, Bar/Cafe, Villa",
+      landmark:
+        "Tumbuh liar di sekitar halaman toko kelontong, toko bunga, dan pinggir jalan utama desa.",
+      price: 10,
+      respawnDays: "3 Hari",
+      note: "Dianggap sebagai bunga jika diberikan kepada penduduk.",
+      image: "/images/foraging/green-herb.png",
+    },
+    {
+      name: "Red Herb",
+      category: "Crops/Berry",
+      seasons: ["Spring", "Summer", "Fall", "Winter"],
+      area: "Flower Shop",
+      landmark: "Persis di belakang pelataran bangunan toko bunga.",
+      price: 20,
+      respawnDays: "3 Hari",
+      note: "Memulihkan stamina; hadiah bagus untuk Lyla & Parsley.",
+      image: "/images/foraging/red-herb.png",
+    },
+    {
+      name: "Veryberry",
+      category: "Crops/Berry",
+      seasons: ["Spring", "Summer"],
+      area: "Plaza, Supermarket, Clove Villa, Cafe, Goddess Spring",
+      landmark:
+        "Area terbuka lapangan tengah desa (Plaza) dan sekitar pelataran air terjun.",
+      price: 20,
+      respawnDays: "3 Hari",
+      note: "Sangat mudah ditemukan di awal permainan.",
+      image: "/images/foraging/veryberry.png",
+    },
+    {
+      name: "Blueberry",
+      category: "Crops/Berry",
+      seasons: ["Spring", "Summer"],
+      area: "Supermarket (Didepan/Balik Batu)",
+      landmark:
+        "Tepat di balik batu besar dekat pintu masuk Supermarket Ronald.",
+      price: 20,
+      respawnDays: "5 Hari",
+      note: "Hadiah sempurna untuk meningkatkan FP dengan Dia.",
+      image: "/images/foraging/blueberry.png",
+    },
+    {
+      name: "Moondrop Flower",
+      category: "Crops/Berry",
+      seasons: ["Spring"],
+      area: "Villa, Pike Mountain",
+      landmark:
+        "Tumbuh di sekitar halaman rumput Clove Villa dan jalur pendakian gunung.",
+      price: 10,
+      respawnDays: "3 Hari",
+      note: "Bunga musiman khas musim semi.",
+      image: "/images/foraging/moondrop.png",
+    },
+    {
+      name: "Apple",
+      category: "Fruit",
+      seasons: ["Spring", "Fall"],
+      area: "Goddess Spring, Pike Mountain, Secret Land",
+      landmark:
+        "Pohon di sebelah kanan area pelataran air terjun Dewi Bunga (Pukul dengan Hammer).",
+      price: 30,
+      respawnDays: "5 Hari",
+      note: "Butuh waktu 5 hari untuk berbuah kembali setelah dipukul palu.",
+      image: "/images/fruits/apple.png",
+    },
+    {
+      name: "Orange",
+      category: "Fruit",
+      seasons: ["Spring"],
+      area: "Pike Mountain, Cafe, Secret Land",
+      landmark:
+        "Pohon di jalur pendakian tengah Gunung Pike dan samping kanan Kafe.",
+      price: 30,
+      respawnDays: "5 Hari",
+      note: "Buah segar musim semi yang didapat dari memukul batang pohon.",
+      image: "/images/fruits/orange.png",
+    },
+    {
+      name: "Serangga Liar (Bugs)",
+      category: "Bug/Special",
+      seasons: ["Spring", "Summer", "Fall"],
+      area: "Hampir semua pohon di desa",
+      landmark:
+        "Muncul secara acak ketika kamu memukul batang pohon menggunakan Hammer.",
+      price: 5,
+      respawnDays: "1 Hari",
+      note: "Sangat disukai oleh Tim dan beberapa anak-anak desa.",
+      image: "/images/foraging/bug.png",
+    },
+  ],
+  Summer: [
+    {
+      name: "Veryberry",
+      category: "Crops/Berry",
+      seasons: ["Spring", "Summer"],
+      area: "Plaza, Supermarket, Cafe",
+      landmark: "Tumbuh kembali di area lapangan tengah desa dan dekat kafe.",
+      price: 20,
+      respawnDays: "3 Hari",
+      note: "Respawn stabil setiap 3 hari sekali.",
+      image: "/images/foraging/veryberry.png",
+    },
+    {
+      name: "Blueberry",
+      category: "Crops/Berry",
+      seasons: ["Spring", "Summer"],
+      area: "Supermarket",
+      landmark: "Tumbuh di balik batu depan toko Ronald.",
+      price: 20,
+      respawnDays: "5 Hari",
+      note: "Ketersediaan berlanjut dari musim semi.",
+      image: "/images/foraging/blueberry.png",
+    },
+    {
+      name: "Fullmoon Berry",
+      category: "Crops/Berry",
+      seasons: ["Summer", "Fall"],
+      area: "Sun Garden Cafe",
+      landmark: "Pojok tersembunyi di sekitar bangunan Kafe.",
+      price: 40,
+      respawnDays: "1 - 2 Hari",
+      note: "Sangat cepat tumbuh kembali (1-2 hari).",
+      image: "/images/foraging/fullmoon-berry.png",
+    },
+    {
+      name: "Tsukine / Ciste (Cisne)",
+      category: "Crops/Berry",
+      seasons: ["Summer", "Fall", "Winter"],
+      area: "Plaza, Pike Mountain, Supermarket",
+      landmark:
+        "Tumbuh di area Plaza dekat pantai dan sekitar tebing toko Ronald.",
+      price: 35,
+      respawnDays: "3 Hari",
+      note: "Tanaman liar eksklusif musim panas hingga musim dingin.",
+      image: "/images/foraging/cisne.png",
+    },
+    {
+      name: "Walnut",
+      category: "Fruit",
+      seasons: ["Summer", "Fall"],
+      area: "Villa, Supermarket, Pike Mountain, Goddess Spring, Cafe",
+      landmark:
+        "Pohon buah di jalur menuju pantai, depan toko Ronald, dan dekat kafe.",
+      price: 20,
+      respawnDays: "1 Hari",
+      note: "Sangat cepat respawn (1 hari setelah dipukul palu).",
+      image: "/images/fruits/walnut.png",
+    },
+    {
+      name: "Grape",
+      category: "Fruit",
+      seasons: ["Summer", "Fall"],
+      area: "Supermarket, Carpenter's House",
+      landmark:
+        "Semak pohon buah di dekat sisi kiri bangunan rumah Tukang Kayu.",
+      price: 40,
+      respawnDays: "3 Hari",
+      note: "Pukul batang pohon dengan hammer pada musim panas/gugur.",
+      image: "/images/fruits/grape.png",
+    },
+    {
+      name: "Pink Cat Flower",
+      category: "Crops/Berry",
+      seasons: ["Summer"],
+      area: "Pike Mountain (Tengah)",
+      landmark: "Tumbuh subur di area tengah jalur pendakian Gunung Pike.",
+      price: 30,
+      respawnDays: "3 Hari",
+      note: "Hadiah favorit utama untuk Lyla.",
+      image: "/images/foraging/pink-cat.png",
+    },
+  ],
+  Fall: [
+    {
+      name: "Cranberry",
+      category: "Crops/Berry",
+      seasons: ["Fall"],
+      area: "Plaza, Supermarket",
+      landmark: "Area rumput sekitar pelataran Supermarket saat musim gugur.",
+      price: 30,
+      respawnDays: "3 Hari",
+      note: "Aturan respawn 3 hari berlaku untuk berry musim gugur.",
+      image: "/images/foraging/cranberry.png",
+    },
+    {
+      name: "Chestnut",
+      category: "Fruit",
+      seasons: ["Summer", "Fall", "Winter"],
+      area: "Plaza, Carpenter's House",
+      landmark:
+        "Dijatuhkan dari pohon menggunakan palu di sekitar rumah Tukang Kayu.",
+      price: 20,
+      respawnDays: "3 Hari",
+      note: "Bisa didapatkan hingga awal musim dingin.",
+      image: "/images/fruits/chestnut.png",
+    },
+    {
+      name: "Cherry",
+      category: "Fruit",
+      seasons: ["Summer", "Fall"],
+      area: "Goddess Spring, Cafe, Villa, Secret Land",
+      landmark:
+        "Pohon di sebelah kiri area air terjun dan jalur kafe (Pukul dengan hammer).",
+      price: 35,
+      respawnDays: "5 Hari",
+      note: "Membutuhkan waktu 5 hari untuk berbuah kembali.",
+      image: "/images/fruits/cherry.png",
+    },
+    {
+      name: "Fullmoon Berry",
+      category: "Crops/Berry",
+      seasons: ["Summer", "Fall"],
+      area: "Sun Garden Cafe",
+      landmark: "Tumbuh subur di belakang area kafe.",
+      price: 40,
+      respawnDays: "1 - 2 Hari",
+      note: "Hadiah kesukaan tinggi untuk beberapa karakter.",
+      image: "/images/foraging/fullmoon-berry.png",
+    },
+  ],
+  Winter: [
+    {
+      name: "Tsukine / Ciste (Cisne)",
+      category: "Crops/Berry",
+      seasons: ["Summer", "Fall", "Winter"],
+      area: "Supermarket (Depan Toko Lyla & Ronald), Villa",
+      landmark:
+        "Meskipun bersalju, tanaman ini masih bisa ditemukan di depan toko Lyla dan samping Villa.",
+      price: 35,
+      respawnDays: "3 Hari",
+      note: "Satu-satu tanaman liar yang bertahan di musim dingin.",
+      image: "/images/foraging/cisne.png",
+    },
+    {
+      name: "Chestnut",
+      category: "Fruit",
+      seasons: ["Summer-Winter"],
+      area: "Carpenter's House",
+      landmark:
+        "Pohon kacang chestnut yang masih bisa dipukul palu di area tukang kayu.",
+      price: 20,
+      respawnDays: "3 Hari",
+      note: "Persediaan buah terakhir di penghujung tahun.",
+      image: "/images/fruits/chestnut.png",
+    },
+    {
+      name: "Green Herb & Red Herb",
+      category: "Crops/Berry",
+      seasons: ["Spring", "Summer", "Fall", "Winter"],
+      area: "Supermarket, Flower Shop, Pike Mountain",
+      landmark: "Tumbuh sepanjang tahun tanpa terpengaruh musim salju.",
+      price: 15,
+      respawnDays: "3 Hari",
+      note: "Sumber stamina darurat di musim dingin.",
+      image: "/images/foraging/green-herb.png",
+    },
+  ],
+};
