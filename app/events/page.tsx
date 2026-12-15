@@ -4,7 +4,7 @@ import {
   fixedEventsYear2,
   fixedEventsYear3,
 } from "@/data/eventsEndings";
-import { Ledger, PageHeader, Section } from "@/components/kit";
+import { Ledger, PageHeader, Section } from "@/Kit";
 
 const fixedByYear = [
   { title: "Event tetap Tahun 1", rows: fixedEventsYear1 },

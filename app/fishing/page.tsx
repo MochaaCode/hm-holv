@@ -1,5 +1,5 @@
 import { fishingSpotsData, sampleFishData } from "@/data/fishing";
-import { Entry, EntryList, Ledger, PageHeader, Section } from "@/components/kit";
+import { Entry, EntryList, Ledger, PageHeader, Section } from "@/Kit";
 
 export default function FishingPage() {
   return (

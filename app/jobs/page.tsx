@@ -1,5 +1,5 @@
 import { jobsData } from "@/data/jobs";
-import { Entry, EntryList, Facts, PageHeader, Tag } from "@/components/kit";
+import { Entry, EntryList, Facts, PageHeader, Tag } from "@/Kit";
 
 export default function JobsPage() {
   return (

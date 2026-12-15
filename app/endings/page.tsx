@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { endingsData } from "@/data/eventsEndings";
-import { PageHeader, Tag } from "@/components/kit";
+import { PageHeader, Tag } from "@/Kit";
 
 export default function EndingsPage() {
   return (

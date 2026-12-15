@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { NAV_GROUPS } from "@/lib/nav";
-import { Ledger, Section } from "@/components/kit";
+import { Ledger, Section } from "@/Kit";
 import { endingsData, mechaEventsData } from "@/data/eventsEndings";
 import { cropsData } from "@/data/crops";
 import { recipesData } from "@/data/cooking";

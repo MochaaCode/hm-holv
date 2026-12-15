@@ -1,5 +1,5 @@
 import { recipesData } from "@/data/cooking";
-import { Ledger, PageHeader } from "@/components/kit";
+import { Ledger, PageHeader } from "@/Kit";
 
 export default function CookingPage() {
   return (

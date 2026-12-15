@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { miningRoomsData, materialsPriceData } from "@/data/mining";
-import { Ledger, PageHeader, Section } from "@/components/kit";
+import { Ledger, PageHeader, Section } from "@/Kit";
 import GameImage from "@/components/GameImage";
 import Modal from "@/components/Modal";
 import { cn } from "@/lib/utils";

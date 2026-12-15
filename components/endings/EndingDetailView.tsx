@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { EndingItem } from "@/data/eventsEndings";
-import { Callout, Facts, PageHeader, Section, Tag } from "@/components/kit";
+import { Callout, Facts, PageHeader, Section, Tag } from "@/Kit";
 import GameImage from "@/components/GameImage";
 
 export default function EndingDetailView({ ending }: { ending: EndingItem }) {

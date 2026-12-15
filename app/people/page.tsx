@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { bachelorettesData, villagersData, type CharacterInfo } from "@/data/people";
-import { Facts, PageHeader, Section, Tag } from "@/components/kit";
+import { Facts, PageHeader, Section, Tag } from "@/Kit";
 import GameImage from "@/components/GameImage";
 import Modal from "@/components/Modal";
 

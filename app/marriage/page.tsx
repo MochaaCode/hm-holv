@@ -1,5 +1,5 @@
 import { marriageRequirements } from "@/data/marriage";
-import { Entry, EntryList, PageHeader } from "@/components/kit";
+import { Entry, EntryList, PageHeader } from "@/Kit";
 
 export default function MarriagePage() {
   return (
