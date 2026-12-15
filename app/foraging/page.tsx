@@ -5,7 +5,6 @@ import { foragingBySeasonData } from "@/data/foraging";
 import { Facts, PageHeader, Section, Tag } from "@/components/Kit";
 import GameImage from "@/components/GameImage";
 import Modal from "@/components/Modal";
-import SeasonSwitch from "@/components/SeasonSwitch";
 import { SEASONS, useSeason } from "@/lib/season";
 
 export default function ForagingPage() {
@@ -22,11 +21,11 @@ export default function ForagingPage() {
         memakai Hammer, dan tiap item punya waktu pulih sendiri setelah dipetik.
       </PageHeader>
 
-      <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
-        <div className="w-full max-w-sm">
-          <p className="mb-2 text-sm font-semibold">Musim</p>
-          <SeasonSwitch />
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <p className="text-sm text-muted">
+          Musim aktif: <span className="rounded-full bg-accent-soft px-3 py-1 font-bold text-accent-ink">{current.label}</span>
+          <span className="ml-2">Ubah melalui Season Selector di sidebar.</span>
+        </p>
         <button type="button" onClick={() => setMapOpen(true)} className="btn btn-line">
           Buka peta Leaf Valley
         </button>

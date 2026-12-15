@@ -300,6 +300,15 @@ html[data-season="winter"] {
     scrollbar-width: thin;
   }
 
+  /*
+   * Semua blok sidebar mempertahankan tinggi kontennya.
+   * Jika ruang vertikal terbatas, sidebar yang scroll — bukan Season Selector
+   * yang terkompres sampai kontrol musim menghilang.
+   */
+  .site-sidebar > * {
+    flex-shrink: 0;
+  }
+
   .brand-lockup {
     display: flex;
     align-items: center;
@@ -852,6 +861,89 @@ html[data-season="winter"] {
     );
   }
 
+  /* Transisi masuk setiap kali route berubah. */
+  .page-enter {
+    animation: page-enter 560ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+  }
+
+  @keyframes page-enter {
+    from { opacity: 0; transform: translate3d(0, 13px, 0); filter: blur(2px); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+  }
+
+  /* Fallback loading UI milik App Router: hanya tampil saat route benar-benar menunggu. */
+  .loading-state {
+    display: grid;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 60rem;
+    margin-inline: auto;
+  }
+
+  .loading-progress {
+    position: relative;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 14%, var(--line));
+  }
+
+  .loading-progress::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 38%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--season-glow));
+    animation: loading-progress 1.25s ease-in-out infinite;
+  }
+
+  @keyframes loading-progress {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(280%); }
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.65rem;
+    background: color-mix(in srgb, var(--wash) 76%, var(--panel));
+  }
+
+  .skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--panel) 78%, white), transparent);
+    animation: skeleton-shimmer 1.55s ease-in-out infinite;
+  }
+
+  @keyframes skeleton-shimmer {
+    100% { transform: translateX(100%); }
+  }
+
+  .skeleton-hero {
+    display: grid;
+    gap: 1rem;
+    min-height: 12rem;
+    align-content: center;
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background: color-mix(in srgb, var(--panel) 78%, transparent);
+  }
+
+  .skeleton-eyebrow { width: 9rem; height: 0.65rem; }
+  .skeleton-title { width: min(22rem, 75%); height: 2.8rem; }
+  .skeleton-line { width: min(38rem, 92%); height: 0.9rem; }
+  .skeleton-line--short { width: min(25rem, 68%); }
+  .skeleton-section-title { width: 12rem; height: 1.35rem; }
+  .skeleton-card { min-height: 4rem; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 88%, transparent); }
+  .skeleton-table { display: grid; overflow: hidden; border: 1px solid var(--line); border-radius: 1rem; background: var(--panel); }
+  .skeleton-table-row { height: 2.9rem; border-bottom: 1px solid var(--line); }
+  .skeleton-table-row:last-child { border-bottom: 0; }
+
   .skip-link {
     position: absolute;
     left: -999px;
@@ -882,6 +974,7 @@ html[data-season="winter"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root { --parallax-offset: 0px; }
   *,
   *::before,
   *::after {

@@ -22,7 +22,7 @@ export default function SeasonSwitch({ className }: { className?: string }) {
   const current = SEASONS.find((item) => item.id === season) ?? SEASONS[0];
 
   return (
-    <section className={cn("season-panel", className)} aria-label="Pengaturan musim tampilan">
+    <section className={cn("season-panel shrink-0", className)} aria-label="Pengaturan musim tampilan">
       <div className="season-panel__topline">
         <span>Season selector</span>
         <span className="season-panel__status">Live theme</span>

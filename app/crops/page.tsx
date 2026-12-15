@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { cropsData } from "@/data/crops";
 import { Ledger, PageHeader } from "@/components/Kit";
-import SeasonSwitch from "@/components/SeasonSwitch";
 import { SEASONS, growsIn, useSeason } from "@/lib/season";
 import { cn } from "@/lib/utils";
 
@@ -19,11 +18,11 @@ export default function CropsPage() {
         Masa tumbuh, harga bibit, harga jual dasar, dan tempat menjual dengan harga tertinggi.
       </PageHeader>
 
-      <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
-        <div className="w-full max-w-sm">
-          <p className="mb-2 text-sm font-semibold">Musim</p>
-          <SeasonSwitch />
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <p className="text-sm text-muted">
+          Musim aktif: <span className="rounded-full bg-accent-soft px-3 py-1 font-bold text-accent-ink">{label}</span>
+          <span className="ml-2">Ubah melalui Season Selector di sidebar.</span>
+        </p>
         <label className="flex min-h-11 items-center gap-3 text-[15px]">
           <input
             type="checkbox"

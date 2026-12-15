@@ -91,7 +91,7 @@ export default function SiteNav() {
           open ? "visible translate-x-0" : "invisible -translate-x-full",
         )}
       >
-        <div className="flex items-start justify-between gap-3 px-1">
+        <div className="flex shrink-0 items-start justify-between gap-3 px-1">
           <Link href="/" onClick={close} className="brand-lockup min-w-0">
             <span className="brand-mark">
               <Leaf className="size-5" />
@@ -114,11 +114,14 @@ export default function SiteNav() {
 
         <SeasonSwitch />
 
-        <div className="space-y-2">
+        <div className="shrink-0 space-y-2">
           <label className="nav-search">
             <Search className="size-4 shrink-0" aria-hidden="true" />
             <input
-              type="search"
+              type="text"
+              inputMode="search"
+              enterKeyHint="search"
+              autoComplete="off"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Cari panduan..."
@@ -140,7 +143,7 @@ export default function SiteNav() {
           </p>
         </div>
 
-        <nav aria-label="Panduan" className="space-y-5">
+        <nav aria-label="Panduan" className="shrink-0 space-y-5">
           <div>
             <h2 className="nav-group__title">Mulai di sini</h2>
             <ul>
