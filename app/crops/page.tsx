@@ -1,85 +1,64 @@
+"use client";
+
+import { useState } from "react";
 import { cropsData } from "@/data/crops";
-import { Sprout, TrendingUp } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import { Ledger, PageHeader } from "@/components/kit";
+import SeasonSwitch from "@/components/SeasonSwitch";
+import { SEASONS, growsIn, useSeason } from "@/lib/season";
+import { cn } from "@/lib/utils";
 
 export default function CropsPage() {
+  const { season } = useSeason();
+  const [onlyNow, setOnlyNow] = useState(false);
+  const label = SEASONS.find((s) => s.id === season)?.label ?? "";
+  const rows = cropsData.filter((crop) => !onlyNow || growsIn(crop.season, season));
+
   return (
-    <div className="space-y-8 pb-12">
-      {/* Header Section */}
-      <div>
-        <div className="flex items-center gap-2 text-emerald-400 mb-2">
-          <Sprout className="w-6 h-6" />
-          <h1 className="text-3xl font-bold tracking-tight text-white">
-            Panduan Tanaman (Crops)
-          </h1>
+    <div className="space-y-10">
+      <PageHeader title="Tanaman">
+        Masa tumbuh, harga bibit, harga jual dasar, dan tempat menjual dengan harga tertinggi.
+      </PageHeader>
+
+      <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
+        <div className="w-full max-w-sm">
+          <p className="mb-2 text-sm font-semibold">Musim</p>
+          <SeasonSwitch />
         </div>
-        <p className="text-slate-400 max-w-2xl text-sm leading-relaxed">
-          Daftar lengkap informasi masa tumbuh, harga bibit, harga jual dasar,
-          hingga harga jual tertinggi berdasarkan lokasi dan musim di Leaf
-          Valley.
-        </p>
+        <label className="flex min-h-11 items-center gap-3 text-[15px]">
+          <input
+            type="checkbox"
+            checked={onlyNow}
+            onChange={(event) => setOnlyNow(event.target.checked)}
+            className="size-5 accent-(--accent)"
+          />
+          Hanya yang tumbuh di {label}
+        </label>
       </div>
 
-      {/* Grid Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {cropsData.map((crop) => (
-          <Card
-            key={crop.id}
-            className="bg-slate-900 border-slate-800 text-slate-100 shadow-xl rounded-2xl flex flex-col justify-between hover:border-emerald-500/40 transition"
-          >
-            <CardHeader className="pb-4">
-              <div className="flex justify-between items-start">
-                <CardTitle className="text-xl font-semibold text-slate-100">
-                  {crop.name}
-                </CardTitle>
-                <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                  {crop.season}
-                </span>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              {/* Grid Statistik Utama */}
-              <div className="grid grid-cols-3 gap-2 text-center text-sm bg-slate-950 p-3 rounded-xl border border-slate-800/80">
-                <div>
-                  <span className="block text-slate-500 text-[10px] uppercase tracking-wider mb-0.5">
-                    Pertumbuhan
-                  </span>
-                  <span className="font-semibold text-slate-200 text-xs">
-                    {crop.growthDays}
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-slate-500 text-[10px] uppercase tracking-wider mb-0.5">
-                    Bibit
-                  </span>
-                  <span className="font-semibold text-emerald-400 text-xs">
-                    {crop.seedPrice}G
-                  </span>
-                </div>
-                <div>
-                  <span className="block text-slate-500 text-[10px] uppercase tracking-wider mb-0.5">
-                    Jual Dasar
-                  </span>
-                  <span className="font-semibold text-slate-200 text-xs">
-                    {crop.cropPrice}G
-                  </span>
-                </div>
-              </div>
-
-              {/* Harga Jual Tertinggi */}
-              <div className="bg-slate-950/50 border border-slate-800/50 p-3 rounded-xl text-xs space-y-1">
-                <div className="flex items-center gap-1.5 text-emerald-400 font-medium">
-                  <TrendingUp className="w-3.5 h-3.5" />
-                  <span>Harga Tertinggi:</span>
-                </div>
-                <p className="text-slate-300 font-semibold pl-5">
-                  {crop.highestSellPrice}
-                </p>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      <Ledger>
+        <thead>
+          <tr>
+            <th>Tanaman</th>
+            <th>Musim</th>
+            <th>Tumbuh</th>
+            <th className="num">Bibit</th>
+            <th className="num">Jual dasar</th>
+            <th>Harga tertinggi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((crop) => (
+            <tr key={crop.id} className={cn(!growsIn(crop.season, season) && "opacity-50")}>
+              <td className="nowrap font-semibold">{crop.name}</td>
+              <td className="nowrap">{crop.season}</td>
+              <td>{crop.growthDays}</td>
+              <td className="num">{crop.seedPrice} G</td>
+              <td className="num">{crop.cropPrice} G</td>
+              <td>{crop.highestSellPrice === "-" ? "–" : crop.highestSellPrice}</td>
+            </tr>
+          ))}
+        </tbody>
+      </Ledger>
     </div>
   );
 }

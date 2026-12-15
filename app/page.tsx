@@ -1,223 +1,245 @@
-import {
-  BookOpen,
-  Sparkles,
-  Gamepad2,
-  CircleDot,
-  ShieldAlert,
-  Cpu,
-} from "lucide-react";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
+import Link from "next/link";
+import { NAV_GROUPS } from "@/lib/nav";
+import { Ledger, Section } from "@/components/kit";
+import { endingsData, mechaEventsData } from "@/data/eventsEndings";
+import { cropsData } from "@/data/crops";
+import { recipesData } from "@/data/cooking";
+import { shopsData } from "@/data/shops";
+import { jobsData } from "@/data/jobs";
+import { fishingSpotsData } from "@/data/fishing";
+import { miningRoomsData } from "@/data/mining";
+import { foragingBySeasonData } from "@/data/foraging";
+import { bugsData, miniGamesData } from "@/data/activities";
+import { faqData, tipsData } from "@/data/tipsFaq";
+import { bachelorettesData, villagersData } from "@/data/people";
+import { marriageRequirements } from "@/data/marriage";
+
+type SeasonId = "spring" | "summer" | "fall" | "winter";
+
+const SEASON_LABEL: Record<SeasonId, string> = {
+  spring: "Spring",
+  summer: "Summer",
+  fall: "Fall",
+  winter: "Winter",
+};
+
+const ID_FROM_INDONESIAN: Record<string, SeasonId> = {
+  Semi: "spring",
+  Panas: "summer",
+  Gugur: "fall",
+  Dingin: "winter",
+};
+
+const ORDER: SeasonId[] = ["spring", "summer", "fall", "winter"];
+
+// "Musim Dingin 2, Tahun 1" menjadi { season: "winter", day: 2, year: 1 }
+function parseWhen(time: string) {
+  const season = time.match(/Musim (Semi|Panas|Gugur|Dingin) (\d+)/);
+  const year = time.match(/Tahun (\d)/);
+  if (!season || !year) return null;
+  return { season: ID_FROM_INDONESIAN[season[1]], day: Number(season[2]), year: Number(year[1]) };
+}
+
+const mecha = mechaEventsData.flatMap((event) => {
+  const when = parseWhen(event.time);
+  return when ? [{ title: event.title, ...when }] : [];
+});
+
+const calendar = [1, 2].flatMap((year) =>
+  ORDER.map((season) => ({
+    year,
+    season,
+    events: mecha
+      .filter((event) => event.year === year && event.season === season)
+      .sort((a, b) => a.day - b.day),
+  })),
+);
+
+const counts: Record<string, string> = {
+  "/crops": `${cropsData.length} tanaman`,
+  "/cooking": `${recipesData.length} resep`,
+  "/shops": `${shopsData.length} toko`,
+  "/jobs": `${jobsData.length} pekerjaan`,
+  "/fishing": `${fishingSpotsData.length} spot`,
+  "/mining": `${miningRoomsData.length} ruangan`,
+  "/foraging": `${Object.keys(foragingBySeasonData).length} musim`,
+  "/activities": `${bugsData.length + miniGamesData.length} entri`,
+  "/tips-faq": `${tipsData.length + faqData.length} entri`,
+  "/people": `${bachelorettesData.length + villagersData.length} karakter`,
+  "/marriage": `${marriageRequirements.length} syarat`,
+  "/events": `${mechaEventsData.length} Mecha Event`,
+  "/endings": `${endingsData.length} ending`,
+};
+
+const controls: [string, string][] = [
+  ["Lingkaran (◯)", "Membatalkan aksi, meletakkan item, atau menyimpan objek ke tas."],
+  ["Kotak (□)", "Mengayunkan peralatan: cangkul, penyiram, palu, atau sabit."],
+  ["Silang (✕)", "Konfirmasi dialog, mengambil item dari tanah, atau berbicara dengan penduduk."],
+  ["Start", "Membuka menu utama: tas, ringkasan keuangan, peta, dan daftar quest."],
+];
+
+const sources = [
+  {
+    name: "Clara Andari (clara_lin)",
+    note: "Panduan utama di GameFAQs",
+    href: "https://gamefaqs.gamespot.com/psp/955342-harvest-moon-hero-of-leaf-valley/faqs/59752",
+  },
+  {
+    name: "Qih•MKze",
+    note: "Event Mecha, karakter, dan Harvest Goddess",
+    href: "https://youtube.com/playlist?list=PLbS2MaD4DCb7-6eMcS5g3ZoFzLBdoUzmk&si=L3Zxag3-My3YbYS8",
+  },
+  {
+    name: "Songko epic",
+    note: "Rute pernikahan dan fitur Tahun 3",
+    href: "https://youtu.be/Wu50dNygolc?si=fRFLr9FtzKrMnEbj",
+  },
+  {
+    name: "Harsyah Tegar Ramadhan",
+    note: "16 event utama",
+    href: "https://youtube.com/playlist?list=PLAAjnPSd_ypsbpzTaitu4Ee10xPK32yLO&si=a5rQiPLe_1lu00WA",
+  },
+  {
+    name: "Ginza Yunus",
+    note: "12 strategi tahun pertama",
+    href: "https://youtu.be/jwRYSf076WA?si=Zlq4veUnv3SVU-DL",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="space-y-12 pb-16 animate-in fade-in duration-700">
-      {/* Hero Section dengan Efek Visual & Animasi Halus */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-emerald-950/60 via-slate-900 to-slate-950 border border-emerald-500/20 p-8 md:p-12 rounded-3xl shadow-2xl backdrop-blur-sm group">
-        <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl group-hover:bg-emerald-500/20 transition duration-700 pointer-events-none" />
-
-        <div className="relative z-10">
-          <div className="inline-flex items-center gap-2 text-xs font-bold px-3.5 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 mb-6 shadow-inner animate-pulse">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>
-              Harvest Moon: Hero of Leaf Valley
-            </span>
-          </div>
-
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
-            Menyelamatkan Masa Depan{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200">
-              Leaf Valley
-            </span>
-          </h1>
-
-          <p className="text-slate-300 max-w-3xl text-sm md:text-base leading-relaxed">
-            Selamat datang di pusat dokumentasi dan strategi pribadi. Website
-            ini dirancang khusus untuk membedah secara mendalam seluruh mekanik,
-            alur cerita, rahasia tersembunyi, serta lembar strategi komprehensif
-            dari salah satu seri Harvest Moon paling kompleks dan penuh
-            percabangan cerita.
-          </p>
+    <div className="space-y-20">
+      <section className="max-w-3xl">
+        <h1 className="text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
+          Dua tahun untuk menyelamatkan Leaf Valley
+        </h1>
+        <p className="mt-6 max-w-[40rem] font-serif text-xl leading-relaxed text-muted">
+          Kakekmu mewariskan sebuah lembah yang akan diratakan menjadi taman hiburan Funland.
+          Kumpulkan 50.000 G sebelum Winter 30 di Tahun 2, atau tempuh salah satu dari{" "}
+          {endingsData.length} ending lain.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link href="/endings" className="btn btn-solid">
+            Lihat {endingsData.length} ending
+          </Link>
+          <Link href="/tips-faq" className="btn btn-line">
+            Buka tips dan FAQ
+          </Link>
         </div>
       </section>
 
-      {/* Grid Informasi Utama dengan Efek Hover Dinamis */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Card 1: Cerita & Misi Utama */}
-        <Card className="bg-slate-900/90 border-slate-800/80 text-slate-100 shadow-xl rounded-2xl hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-1">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-xl font-semibold text-emerald-400 flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-emerald-400" />
-              <span>Naratif & Konflik Utama</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <p className="text-slate-300 text-sm leading-relaxed">
-              Tokoh utama mewarisi surat peninggalan sang kakek dan
-              mendapati kenyataan pahit: lembah tempat ia menghabiskan masa
-              kecilnya akan segera digusur dan dialih fungsi menjadi kawasan
-              taman bermain modern berkedok korporasi bernama{" "}
-              <strong className="text-slate-200">Funland</strong> dalam kurun
-              waktu dua tahun.
-            </p>
-            <div className="bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-sm space-y-2.5 text-slate-300 shadow-inner">
-              <p className="font-medium text-emerald-400 flex items-center gap-1.5">
-                <ShieldAlert className="w-4 h-4 shrink-0" />
-                <span>Dua Jalur Utama Penyelamatan Desa:</span>
-              </p>
-              <ul className="space-y-2 text-xs text-slate-300">
-                <li className="flex items-start gap-2">
-                  <CircleDot className="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" />
-                  <span>
-                    <strong>Jalur Finansial:</strong> Mengumpulkan dana tunai
-                    sebesar{" "}
-                    <strong className="text-emerald-400">50.000 G</strong>{" "}
-                    sebelum batas waktu dua tahun berakhir.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CircleDot className="w-3.5 h-3.5 text-emerald-400 mt-0.5 shrink-0" />
-                  <span>
-                    <strong>Jalur Eksplorasi & Rute Alternatif:</strong> Membuka
-                    salah satu dari{" "}
-                    <strong className="text-emerald-400">16+ Ending</strong>{" "}
-                    unik yang melibatkan pelestarian alam, sektor pariwisata,
-                    hingga perlawanan teknologi.
-                  </span>
-                </li>
+      <Section
+        title="Kalender dua tahun"
+        note="Hanya Mecha Event. Event tetap lainnya ada di halaman Event."
+      >
+        <ol className="grid grid-cols-2 border-l border-t border-line sm:grid-cols-4 lg:grid-cols-8">
+          {calendar.map((cell) => {
+            const isLast = cell.year === 2 && cell.season === "winter";
+            return (
+              <li
+                key={`${cell.year}-${cell.season}`}
+                className="min-h-32 border-b border-r border-line border-t-4 p-3"
+                style={{ borderTopColor: `var(--sw-${cell.season})` }}
+              >
+                <p className="flex items-baseline justify-between gap-2">
+                  <span className="font-bold">{SEASON_LABEL[cell.season]}</span>
+                  <span className="text-sm text-muted">Tahun {cell.year}</span>
+                </p>
+                <ul className="mt-3 space-y-2 text-sm leading-snug">
+                  {cell.events.map((event) => (
+                    <li key={event.title} className="flex gap-2">
+                      <span className="w-5 shrink-0 text-right font-bold tabular-nums">
+                        {event.day}
+                      </span>
+                      <span>{event.title}</span>
+                    </li>
+                  ))}
+                  {isLast ? (
+                    <li className="flex gap-2 font-bold text-warn">
+                      <span className="w-5 shrink-0 text-right tabular-nums">30</span>
+                      <span>Batas waktu 50.000 G</span>
+                    </li>
+                  ) : null}
+                </ul>
+              </li>
+            );
+          })}
+        </ol>
+        <p className="font-serif text-[17px] leading-relaxed text-muted">
+          Mecha Event pertama baru muncul di Winter Tahun 1. Tiga musim sebelumnya adalah waktu
+          untuk membangun uang dan kedekatan dengan penduduk.
+        </p>
+      </Section>
+
+      <Section title="Isi panduan">
+        <div className="grid gap-10 md:grid-cols-3">
+          {NAV_GROUPS.map((group) => (
+            <div key={group.title}>
+              <h3 className="mb-3 text-lg font-bold">{group.title}</h3>
+              <ul className="divide-y divide-line border-y border-line">
+                {group.items.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="block px-1 py-3 hover:bg-accent-soft">
+                      <span className="flex items-baseline justify-between gap-3">
+                        <span className="font-semibold">{item.label}</span>
+                        <span className="text-sm tabular-nums text-muted">
+                          {counts[item.href]}
+                        </span>
+                      </span>
+                      <span className="mt-0.5 block font-serif text-[15px] leading-snug text-muted">
+                        {item.blurb}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
-          </CardContent>
-        </Card>
-
-        {/* Card 2: Fitur Kompleks HoLV */}
-        <Card className="bg-slate-900/90 border-slate-800/80 text-slate-100 shadow-xl rounded-2xl hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-1">
-          <CardHeader className="pb-3">
-            <CardTitle className="text-xl font-semibold text-emerald-400 flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-emerald-400" />
-              <span>Kompleksitas & Fitur Mekanik</span>
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <p className="text-slate-300 text-sm leading-relaxed">
-              Berbeda dari iterasi klasik pendahulunya, Hero of Leaf Valley
-              menawarkan kedalaman gameplay strategis yang menuntut manajemen
-              waktu ketat:
-            </p>
-            <ul className="space-y-2 text-xs text-slate-300 bg-slate-950/80 p-4 rounded-xl border border-slate-800/80">
-              <li className="flex items-start gap-2">
-                <span className="text-emerald-400 font-bold">▸</span>
-                <span>
-                  Sistem perikanan mendalam dengan koleksi cetak ikan bersama{" "}
-                  <strong>Ponta</strong>.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-emerald-400 font-bold">▸</span>
-                <span>
-                  Sistem tambang berbasis{" "}
-                  <strong>puzzle reaksi beruntun</strong>.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-emerald-400 font-bold">▸</span>
-                <span>
-                  Interaksi sosial kompleks dengan 8 kandidat bachelorette plus
-                  event rahasia karakter spesial.
-                </span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-emerald-400 font-bold">▸</span>
-                <span>
-                  Sistem pekerjaan paruh waktu multi-lokasi yang krusial untuk
-                  modal awal permainan.
-                </span>
-              </li>
-            </ul>
-          </CardContent>
-        </Card>
-      </div>
-
-      {/* Bagian Kontrol Dasar (Basic Controls) dengan Visual Terminal Style */}
-      <Card className="bg-slate-900/90 border-slate-800/80 text-slate-100 shadow-xl rounded-2xl p-2 hover:border-slate-700 transition duration-300">
-        <CardHeader>
-          <div className="flex items-center justify-between">
-            <CardTitle className="text-xl font-semibold text-emerald-400 flex items-center gap-2">
-              <Gamepad2 className="w-5 h-5 text-emerald-400" />
-              <span>Skema Kontrol Dasar (Platform PSP)</span>
-            </CardTitle>
-            <span className="text-[10px] font-mono px-2 py-1 rounded bg-slate-800 text-slate-400 border border-slate-700">
-              EMULATOR / HARDWARE
-            </span>
-          </div>
-          <p className="text-slate-400 text-sm mt-1">
-            Kombinasi tombol utama yang wajib dikuasai untuk efisiensi
-            pergerakan dan interaksi harian di dalam game:
-          </p>
-        </CardHeader>
-        <CardContent>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-            <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 hover:border-emerald-500/30 transition">
-              <span className="block font-bold text-emerald-400 mb-1 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" /> Tombol
-                Lingkaran (◯)
-              </span>
-              <span className="text-slate-400 text-xs leading-relaxed">
-                Membatalkan aksi, meletakkan item, atau menyimpan objek ke dalam
-                tas inventaris.
-              </span>
-            </div>
-            <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 hover:border-emerald-500/30 transition">
-              <span className="block font-bold text-emerald-400 mb-1 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" /> Tombol
-                Kotak (□)
-              </span>
-              <span className="text-slate-400 text-xs leading-relaxed">
-                Mengayunkan peralatan perkebunan (cangkul, penyiram, palu, atau
-                sabit).
-              </span>
-            </div>
-            <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 hover:border-emerald-500/30 transition">
-              <span className="block font-bold text-emerald-400 mb-1 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" /> Tombol
-                Silang (✕)
-              </span>
-              <span className="text-slate-400 text-xs leading-relaxed">
-                Konfirmasi dialog, mengambil item dari tanah, atau berinteraksi
-                dengan penduduk.
-              </span>
-            </div>
-            <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 hover:border-emerald-500/30 transition">
-              <span className="block font-bold text-emerald-400 mb-1 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-400" /> Tombol
-                Start
-              </span>
-              <span className="text-slate-400 text-xs leading-relaxed">
-                Mengakses menu utama (tas, ringkasan aset keuangan, peta, dan
-                daftar quest).
-              </span>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* Footer / Catatan Kredensial & Kepemilikan Personal */}
-      <footer className="border-t border-slate-800/80 pt-8 mt-12 flex flex-col items-center justify-center text-center space-y-3">
-        <div className="flex items-center gap-2 text-slate-400 text-xs font-medium">
-          <Cpu className="w-4 h-4 text-emerald-400" />
-          <span>
-            Personal Knowledge Management System • Harvest Moon: HoLV Project
-          </span>
+          ))}
         </div>
-        <p className="text-xs text-slate-500 max-w-2xl leading-relaxed">
-          Website ini sepenuhnya merupakan karya pengembangan mandiri
-          yang dibangun untuk mendokumentasikan riset, catatan
-          strategi, dan kompilasi informasi dari berbagai referensi komunitas
-          publik, termasuk arsip panduan strategis oleh Clara Andari (clara_lin),
-          forum diskusi, serta media sosial. Tujuannya murni sebagai media bantu
-          personal agar lebih mudah memahami detail mekanik permainan secara
-          terstruktur dan efisien.
+      </Section>
+
+      <Section title="Kontrol dasar (PSP)">
+        <Ledger>
+          <thead>
+            <tr>
+              <th>Tombol</th>
+              <th>Fungsi</th>
+            </tr>
+          </thead>
+          <tbody>
+            {controls.map(([button, use]) => (
+              <tr key={button}>
+                <td className="nowrap font-semibold">{button}</td>
+                <td className="font-serif text-[17px]">{use}</td>
+              </tr>
+            ))}
+          </tbody>
+        </Ledger>
+      </Section>
+
+      <Section title="Sumber">
+        <p className="max-w-[40rem] font-serif text-[17px] leading-relaxed text-muted">
+          Situs ini adalah catatan pribadi yang menyusun ulang panduan komunitas supaya lebih
+          mudah dicari saat bermain. Terima kasih kepada para penulis berikut.
         </p>
-      </footer>
+        <ul className="divide-y divide-line border-y border-line">
+          {sources.map((source) => (
+            <li key={source.href}>
+              <a
+                href={source.href}
+                target="_blank"
+                rel="noreferrer"
+                className="flex flex-wrap items-baseline justify-between gap-x-6 px-1 py-3 hover:bg-accent-soft"
+              >
+                <span className="font-semibold text-accent-ink underline underline-offset-4">
+                  {source.name}
+                </span>
+                <span className="font-serif text-[15px] text-muted">{source.note}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
     </div>
   );
 }
