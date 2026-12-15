@@ -11,14 +11,15 @@ export function PageHeader({
   meta?: ReactNode;
 }) {
   return (
-    <header className="max-w-[40rem]">
-      <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl">
+    <header className="page-hero max-w-[50rem]">
+      <p className="page-hero__eyebrow">Leaf Valley field guide</p>
+      <h1 className="text-4xl font-extrabold leading-[1.04] tracking-tight sm:text-5xl">
         {title}
       </h1>
       {children ? (
-        <p className="mt-4 font-serif text-lg leading-relaxed text-muted">{children}</p>
+        <p className="mt-4 max-w-[42rem] font-serif text-lg leading-relaxed text-muted">{children}</p>
       ) : null}
-      {meta ? <div className="mt-4">{meta}</div> : null}
+      {meta ? <div className="mt-5">{meta}</div> : null}
     </header>
   );
 }
@@ -33,10 +34,11 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="space-y-4">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
-        {note ? <span className="text-sm text-muted">{note}</span> : null}
+    <section className="guide-section space-y-4">
+      <div className="section-heading">
+        <h2>{title}</h2>
+        <span className="section-heading__rule" aria-hidden="true" />
+        {note ? <span className="section-heading__note">{note}</span> : null}
       </div>
       {children}
     </section>
@@ -58,10 +60,7 @@ export function Tag({
 }) {
   return (
     <span
-      className={cn(
-        "inline-block rounded-sm px-2 py-0.5 text-[13px] font-semibold leading-5",
-        TONES[tone],
-      )}
+      className={cn("tag", TONES[tone])}
     >
       {children}
     </span>
@@ -81,7 +80,7 @@ export function Ledger({
   return (
     <div
       className={cn(
-        "overflow-x-auto border-b border-line",
+        "ledger-shell",
         sticky && "max-h-[34rem] overflow-y-auto",
         className,
       )}
@@ -105,9 +104,9 @@ export function Facts({ items }: { items: [string, ReactNode][] }) {
   );
 }
 
-/** Daftar entri bernama dengan teks panjang. Judul di kiri, isi di kanan; di ponsel ditumpuk. */
+/** Daftar entri bernama dengan teks panjang. */
 export function EntryList({ children }: { children: ReactNode }) {
-  return <div className="divide-y divide-line border-y border-line">{children}</div>;
+  return <div className="entry-list">{children}</div>;
 }
 
 export function Entry({
@@ -120,12 +119,12 @@ export function Entry({
   children: ReactNode;
 }) {
   return (
-    <article className="grid gap-x-10 gap-y-3 py-6 md:grid-cols-[14rem_minmax(0,1fr)]">
+    <article className="entry-card">
       <div className="space-y-2">
-        <h3 className="text-lg font-bold leading-snug">{title}</h3>
+        <h3 className="entry-card__title">{title}</h3>
         {aside}
       </div>
-      <div className="space-y-3 font-serif text-[17px] leading-relaxed">{children}</div>
+      <div className="entry-card__body space-y-3">{children}</div>
     </article>
   );
 }
@@ -133,7 +132,7 @@ export function Entry({
 /** Peringatan yang bisa menggagalkan progres */
 export function Callout({ children }: { children: ReactNode }) {
   return (
-    <div className="border-l-4 border-warn bg-warn-soft px-4 py-3 font-sans text-[15px] leading-snug">
+    <div className="rounded-xl border border-warn/25 border-l-4 border-l-warn bg-warn-soft px-4 py-3 font-sans text-[15px] leading-snug">
       <strong className="font-bold">Perhatikan: </strong>
       {children}
     </div>

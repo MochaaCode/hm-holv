@@ -1,87 +1,203 @@
 @import "tailwindcss";
 
 /*
-  Sistem warna HoLV Guide
-  Warna dasar (paper, ink, line) tetap. Warna aksen berganti mengikuti
-  musim aktif lewat atribut data-season di <html>, diatur oleh SeasonSwitch.
-*/
+ * HoLV Guide — Seasonal Field Notes
+ * Warna dasar, permukaan, aksen, dan atmosfer ikut berubah berdasarkan
+ * html[data-season]. SeasonSwitch hanya perlu mengubah atribut tersebut.
+ */
 
 :root {
   color-scheme: light;
-  --paper: #eff3e6;
-  --panel: #f9fbf4;
-  --wash: #e1e8d3;
-  --ink: #17261d;
-  --muted: #4b5b50;
-  --line: #c9d3bc;
-  --warn: #b42318;
-  --warn-soft: #fbe4e0;
 
-  /* titik warna musim, konstan di semua tema */
-  --sw-spring: #d6457f;
-  --sw-summer: #1493cf;
-  --sw-fall: #d9822b;
-  --sw-winter: #5b7fc7;
+  --paper: #f8f1f4;
+  --panel: #fffafd;
+  --panel-strong: #ffffff;
+  --wash: #f0dfe8;
+  --ink: #31212c;
+  --muted: #766270;
+  --line: #e4cdd9;
 
-  --accent: #be3a74;
-  --accent-soft: #f7dde8;
-  --accent-ink: #9a2a5c;
+  --warn: #a62e2e;
+  --warn-soft: #fae3e1;
+
+  --sw-spring: #c0447a;
+  --sw-summer: #147fa9;
+  --sw-fall: #bd6425;
+  --sw-winter: #567cbd;
+
+  --accent: #c0447a;
+  --accent-soft: #f5dce8;
+  --accent-ink: #903154;
   --on-accent: #ffffff;
+
+  --season-glow: #f5c9dd;
+  --season-glow-2: #d5ead9;
+  --season-mark: "✿";
+  --season-card: linear-gradient(135deg, #fce4ed 0%, #f7e8ef 52%, #e5f0e4 100%);
+  --season-shadow: 192, 68, 122;
 }
 
 html[data-season="spring"] {
-  --accent: #be3a74;
-  --accent-soft: #f7dde8;
-  --accent-ink: #9a2a5c;
-}
-html[data-season="summer"] {
-  --accent: #0a76a8;
-  --accent-soft: #d5ebf5;
-  --accent-ink: #075a82;
-}
-html[data-season="fall"] {
-  --accent: #b04e0f;
-  --accent-soft: #f7e1c8;
-  --accent-ink: #8a3b08;
-}
-html[data-season="winter"] {
-  --accent: #3d5da6;
-  --accent-soft: #dae3f5;
-  --accent-ink: #2b4580;
+  color-scheme: light;
+  --paper: #f8f1f4;
+  --panel: #fffafd;
+  --panel-strong: #ffffff;
+  --wash: #f0dfe8;
+  --ink: #31212c;
+  --muted: #766270;
+  --line: #e4cdd9;
+  --accent: #c0447a;
+  --accent-soft: #f5dce8;
+  --accent-ink: #903154;
+  --on-accent: #ffffff;
+  --season-glow: #f5c9dd;
+  --season-glow-2: #d5ead9;
+  --season-mark: "✿";
+  --season-card: linear-gradient(135deg, #fce4ed 0%, #f7e8ef 52%, #e5f0e4 100%);
+  --season-shadow: 192, 68, 122;
 }
 
+html[data-season="summer"] {
+  color-scheme: light;
+  --paper: #edf7fb;
+  --panel: #f9fdff;
+  --panel-strong: #ffffff;
+  --wash: #dceff6;
+  --ink: #173247;
+  --muted: #587184;
+  --line: #c6e0eb;
+  --accent: #147fa9;
+  --accent-soft: #d4edf7;
+  --accent-ink: #0c587c;
+  --on-accent: #ffffff;
+  --season-glow: #b4e8f6;
+  --season-glow-2: #f8df9f;
+  --season-mark: "☀";
+  --season-card: linear-gradient(135deg, #d7f1fa 0%, #e8f7fb 55%, #fff1c9 100%);
+  --season-shadow: 20, 127, 169;
+}
+
+html[data-season="fall"] {
+  color-scheme: light;
+  --paper: #f8f1e8;
+  --panel: #fffaf3;
+  --panel-strong: #fffdf9;
+  --wash: #efe0cb;
+  --ink: #37291f;
+  --muted: #75604d;
+  --line: #e4d0b4;
+  --accent: #bd6425;
+  --accent-soft: #f5e2ca;
+  --accent-ink: #894313;
+  --on-accent: #ffffff;
+  --season-glow: #f3d09b;
+  --season-glow-2: #d9a18b;
+  --season-mark: "❧";
+  --season-card: linear-gradient(135deg, #f9e5c4 0%, #f5e4d1 56%, #f0d5c8 100%);
+  --season-shadow: 189, 100, 37;
+}
+
+html[data-season="winter"] {
+  color-scheme: light;
+  --paper: #eff4fc;
+  --panel: #f9fcff;
+  --panel-strong: #ffffff;
+  --wash: #dfe9f6;
+  --ink: #20304a;
+  --muted: #5d6f8c;
+  --line: #cbd8eb;
+  --accent: #567cbd;
+  --accent-soft: #dfe9f8;
+  --accent-ink: #34568e;
+  --on-accent: #ffffff;
+  --season-glow: #c9e3fa;
+  --season-glow-2: #e4eafa;
+  --season-mark: "❄";
+  --season-card: linear-gradient(135deg, #dcecff 0%, #eef5ff 54%, #e8ebfa 100%);
+  --season-shadow: 86, 124, 189;
+}
+
+/* Dark mode tetap mempertahankan identitas setiap musim. */
 @media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --paper: #101c15;
-    --panel: #16261c;
-    --wash: #1f3226;
-    --ink: #e6eedc;
-    --muted: #a9b8a8;
-    --line: #2f4637;
-    --warn: #ff9c8f;
-    --warn-soft: #3a1c18;
-    --on-accent: #101c15;
-  }
   html[data-season="spring"] {
-    --accent: #f07aa8;
-    --accent-soft: #3a1f2b;
-    --accent-ink: #f7a6c5;
+    color-scheme: dark;
+    --paper: #18131a;
+    --panel: #211922;
+    --panel-strong: #2a202b;
+    --wash: #352735;
+    --ink: #f7eaf1;
+    --muted: #d0aebe;
+    --line: #4b3447;
+    --accent: #ed83b0;
+    --accent-soft: #432638;
+    --accent-ink: #ffb5d2;
+    --on-accent: #28151f;
+    --season-glow: #743451;
+    --season-glow-2: #344b39;
+    --season-card: linear-gradient(135deg, #382331 0%, #30232f 58%, #26382b 100%);
+    --season-shadow: 237, 131, 176;
   }
+
   html[data-season="summer"] {
-    --accent: #4fb6e8;
-    --accent-soft: #14303d;
-    --accent-ink: #8fd3f2;
+    color-scheme: dark;
+    --paper: #101b23;
+    --panel: #172630;
+    --panel-strong: #203441;
+    --wash: #253c4a;
+    --ink: #eaf7fc;
+    --muted: #a9c5d3;
+    --line: #304b59;
+    --accent: #62c3e8;
+    --accent-soft: #1d3a49;
+    --accent-ink: #9bdef4;
+    --on-accent: #10232d;
+    --season-glow: #1c617a;
+    --season-glow-2: #725a2b;
+    --season-card: linear-gradient(135deg, #1c3a49 0%, #1b303c 56%, #493f2a 100%);
+    --season-shadow: 98, 195, 232;
   }
+
   html[data-season="fall"] {
-    --accent: #f0a04e;
-    --accent-soft: #3b2813;
-    --accent-ink: #f5be82;
+    color-scheme: dark;
+    --paper: #211811;
+    --panel: #2b2119;
+    --panel-strong: #38291e;
+    --wash: #443323;
+    --ink: #fff1df;
+    --muted: #d4b99b;
+    --line: #59432f;
+    --accent: #efa45e;
+    --accent-soft: #49331f;
+    --accent-ink: #ffc78f;
+    --on-accent: #2a190e;
+    --season-glow: #78451d;
+    --season-glow-2: #673b35;
+    --season-card: linear-gradient(135deg, #49301d 0%, #39271d 58%, #4b2b24 100%);
+    --season-shadow: 239, 164, 94;
   }
+
   html[data-season="winter"] {
-    --accent: #8faef0;
-    --accent-soft: #1d2a47;
-    --accent-ink: #b5c9f7;
+    color-scheme: dark;
+    --paper: #121a29;
+    --panel: #1a2638;
+    --panel-strong: #23334a;
+    --wash: #2a3b53;
+    --ink: #edf4ff;
+    --muted: #b2c3dc;
+    --line: #354965;
+    --accent: #93b6f1;
+    --accent-soft: #263a59;
+    --accent-ink: #c0d5ff;
+    --on-accent: #172238;
+    --season-glow: #2d527e;
+    --season-glow-2: #353e6b;
+    --season-card: linear-gradient(135deg, #263d5a 0%, #202f49 55%, #343653 100%);
+    --season-shadow: 147, 182, 241;
+  }
+
+  :root {
+    --warn: #ffaaa0;
+    --warn-soft: #432623;
   }
 }
 
@@ -99,7 +215,6 @@ html[data-season="winter"] {
   --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
 
-  /* sans = nama, label, angka, navigasi. serif = kalimat penjelasan. */
   --font-sans: var(--font-gabarito), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-source-serif), ui-serif, Georgia, serif;
 }
@@ -108,23 +223,54 @@ html[data-season="winter"] {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 1rem;
+    background: var(--paper);
+    transition: background-color 0.35s ease;
   }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
   }
+
   body {
-    background: var(--paper);
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(ellipse at 88% 5%, color-mix(in srgb, var(--season-glow) 58%, transparent) 0, transparent 27rem),
+      radial-gradient(ellipse at 12% 42%, color-mix(in srgb, var(--season-glow-2) 44%, transparent) 0, transparent 32rem),
+      linear-gradient(135deg, var(--paper), color-mix(in srgb, var(--paper) 86%, var(--season-glow)));
+    background-attachment: fixed;
     color: var(--ink);
     font-size: 1rem;
     line-height: 1.5;
+    transition: background-color 0.4s ease, color 0.3s ease;
   }
+
+  body::before {
+    content: var(--season-mark);
+    position: fixed;
+    z-index: -1;
+    top: -7.5rem;
+    right: -4rem;
+    color: var(--accent);
+    opacity: 0.055;
+    font-family: ui-serif, Georgia, serif;
+    font-size: clamp(19rem, 37vw, 34rem);
+    line-height: 1;
+    pointer-events: none;
+    transform: rotate(-12deg);
+    transition: color 0.4s ease, opacity 0.4s ease;
+  }
+
   :focus-visible {
     outline: 2px solid var(--accent-ink);
-    outline-offset: 2px;
-    border-radius: 2px;
+    outline-offset: 3px;
+    border-radius: 0.45rem;
   }
+
   ::selection {
     background: var(--accent);
     color: var(--on-accent);
@@ -132,72 +278,571 @@ html[data-season="winter"] {
 }
 
 @layer components {
-  .ledger {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.9375rem;
-    line-height: 1.4;
+  /* Sidebar + navigasi */
+  .season-topline {
+    background: linear-gradient(90deg, var(--accent), var(--season-glow), var(--accent));
+    box-shadow: 0 1px 12px color-mix(in srgb, var(--accent) 22%, transparent);
   }
-  .ledger th {
-    padding: 0.6rem 1.25rem 0.6rem 0;
-    text-align: left;
-    font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--muted);
-    white-space: nowrap;
-    background: var(--paper);
-    border-bottom: 2px solid var(--ink);
-  }
-  .ledger td {
-    padding: 0.7rem 1.25rem 0.7rem 0;
-    vertical-align: top;
+
+  .mobile-topbar {
     border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--panel) 88%, transparent);
+    backdrop-filter: blur(18px);
   }
-  .ledger tbody tr:last-child td {
-    border-bottom: 0;
+
+  .site-sidebar {
+    border-color: var(--line);
+    background:
+      radial-gradient(ellipse at 15% 0%, color-mix(in srgb, var(--season-glow) 44%, transparent), transparent 22rem),
+      linear-gradient(180deg, var(--panel), color-mix(in srgb, var(--panel) 92%, var(--wash)));
+    box-shadow: 12px 0 45px color-mix(in srgb, var(--season-shadow) 7%, transparent);
+    scrollbar-color: var(--line) transparent;
+    scrollbar-width: thin;
   }
-  .ledger .num {
-    text-align: right;
-    white-space: nowrap;
-    font-variant-numeric: tabular-nums;
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-width: 0;
   }
-  .ledger .nowrap {
-    white-space: nowrap;
+
+  .brand-mark {
+    display: grid;
+    width: 2.8rem;
+    height: 2.8rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
+    border-radius: 0.95rem;
+    background: var(--season-card);
+    color: var(--accent-ink);
+    box-shadow: 0 5px 16px color-mix(in srgb, var(--season-shadow) 14%, transparent);
   }
-  .ledger .wide {
-    min-width: 16rem;
+
+  .brand-title {
+    display: block;
+    color: var(--ink);
+    font-size: 1.28rem;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
   }
-  .ledger-sticky th {
-    position: sticky;
-    top: 0;
+
+  .brand-kicker {
+    display: block;
+    margin-top: 0.32rem;
+    color: var(--muted);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+  }
+
+  .season-panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--line));
+    border-radius: 1.2rem;
+    padding: 0.9rem;
+    background: var(--season-card);
+    box-shadow: 0 12px 28px color-mix(in srgb, var(--season-shadow) 11%, transparent);
+  }
+
+  .season-panel::after {
+    content: var(--season-mark);
+    position: absolute;
+    z-index: -1;
+    top: -1.5rem;
+    right: -0.3rem;
+    color: var(--accent);
+    opacity: 0.1;
+    font-family: ui-serif, Georgia, serif;
+    font-size: 7rem;
+    line-height: 1;
+    transform: rotate(-12deg);
+    pointer-events: none;
+  }
+
+  .season-panel__topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    color: var(--accent-ink);
+    font-size: 0.62rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .season-panel__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+    border-radius: 999px;
+    padding: 0.15rem 0.45rem;
+    background: color-mix(in srgb, var(--panel) 56%, transparent);
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+  }
+
+  .season-panel__status::before {
+    content: "";
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  .season-panel__current {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0.75rem 0 0.85rem;
+  }
+
+  .season-panel__symbol {
+    display: grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--accent) 17%, transparent);
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, var(--panel) 65%, transparent);
+    color: var(--accent-ink);
+    font-family: ui-serif, Georgia, serif;
+    font-size: 1.55rem;
+  }
+
+  .season-panel__name {
+    color: var(--ink);
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .season-panel__description {
+    margin-top: 0.2rem;
+    color: var(--muted);
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .season-switch {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .season-option {
+    display: flex;
+    min-width: 0;
+    min-height: 4.1rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--line));
+    border-radius: 0.8rem;
+    background: color-mix(in srgb, var(--panel) 58%, transparent);
+    color: var(--muted);
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.1;
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .season-option:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--accent) 38%, var(--line));
+    color: var(--ink);
+  }
+
+  .season-option[aria-checked="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 5px 13px color-mix(in srgb, var(--season-shadow) 19%, transparent);
+  }
+
+  .season-option__glyph {
+    font-family: ui-serif, Georgia, serif;
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .season-option__glyph[data-season-choice="spring"] { color: var(--sw-spring); }
+  .season-option__glyph[data-season-choice="summer"] { color: var(--sw-summer); }
+  .season-option__glyph[data-season-choice="fall"] { color: var(--sw-fall); }
+  .season-option__glyph[data-season-choice="winter"] { color: var(--sw-winter); }
+  .season-option[aria-checked="true"] .season-option__glyph { color: var(--on-accent); }
+
+  .nav-search {
+    display: flex;
+    min-height: 2.8rem;
+    align-items: center;
+    gap: 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    padding: 0 0.8rem;
+    background: var(--panel-strong);
+    color: var(--muted);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .nav-search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent);
+  }
+
+  .nav-search input {
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 0.85rem;
+  }
+
+  .nav-search input::placeholder { color: var(--muted); opacity: 0.78; }
+
+  .nav-link {
+    position: relative;
+    display: flex;
+    min-height: 2.55rem;
+    align-items: center;
+    gap: 0.65rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    padding: 0.45rem 0.65rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.25;
+    transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  }
+
+  .nav-link:hover {
+    transform: translateX(2px);
+    background: color-mix(in srgb, var(--wash) 72%, transparent);
+    color: var(--ink);
+  }
+
+  .nav-link[aria-current="page"] {
+    border-color: color-mix(in srgb, var(--accent) 16%, transparent);
+    background: linear-gradient(90deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft) 35%, transparent));
+    color: var(--accent-ink);
+    font-weight: 800;
+  }
+
+  .nav-link[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    top: 0.48rem;
+    bottom: 0.48rem;
+    left: -0.1rem;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  .nav-link__dot {
+    width: 0.38rem;
+    height: 0.38rem;
+    flex: 0 0 auto;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: 0.62;
+  }
+
+  .nav-link[aria-current="page"] .nav-link__dot {
+    border-color: var(--accent);
+    background: var(--accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 13%, transparent);
+    opacity: 1;
+  }
+
+  .nav-group__title {
+    margin: 0 0 0.45rem;
+    padding: 0 0.65rem;
+    color: var(--muted);
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .sidebar-footer {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+    color: var(--muted);
+    font-size: 0.7rem;
+    line-height: 1.45;
+  }
+
+  .sidebar-footer__icon {
+    flex: 0 0 auto;
+    color: var(--accent-ink);
+  }
+
+  /* Page header, section, data list */
+  .page-hero,
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--accent) 16%, var(--line));
+    border-radius: 1.6rem;
+    padding: clamp(1.5rem, 4vw, 2.6rem);
+    background:
+      linear-gradient(110deg, color-mix(in srgb, var(--panel) 94%, transparent) 0%, color-mix(in srgb, var(--panel) 82%, transparent) 100%),
+      var(--season-card);
+    box-shadow:
+      0 18px 45px color-mix(in srgb, var(--season-shadow) 8%, transparent),
+      inset 0 1px 0 color-mix(in srgb, white 65%, transparent);
+  }
+
+  .page-hero::after,
+  .home-hero::after {
+    content: var(--season-mark);
+    position: absolute;
+    z-index: -1;
+    top: -2.3rem;
+    right: 0.5rem;
+    color: var(--accent);
+    opacity: 0.095;
+    font-family: ui-serif, Georgia, serif;
+    font-size: clamp(9rem, 17vw, 14rem);
+    line-height: 1;
+    transform: rotate(-14deg);
+    pointer-events: none;
+  }
+
+  .page-hero > *,
+  .home-hero > * {
+    position: relative;
     z-index: 1;
   }
 
+  .page-hero__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.9rem;
+    color: var(--accent-ink);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .page-hero__eyebrow::before {
+    content: "";
+    width: 1.5rem;
+    height: 2px;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  .home-hero {
+    max-width: 54rem;
+  }
+
+  .home-hero h1 {
+    max-width: 46rem;
+    font-size: clamp(2.65rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 0.99;
+    letter-spacing: -0.055em;
+  }
+
+  .home-hero > p {
+    max-width: 42rem;
+    margin-top: 1.4rem;
+    color: var(--muted);
+    font-family: var(--font-serif);
+    font-size: clamp(1.08rem, 2vw, 1.28rem);
+    line-height: 1.65;
+  }
+
+  .guide-section {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .section-heading h2 {
+    color: var(--ink);
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+  }
+
+  .section-heading__rule {
+    width: clamp(1.8rem, 7vw, 4rem);
+    height: 2px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 10%, transparent));
+  }
+
+  .section-heading__note {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .entry-list {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1.2rem;
+    background: color-mix(in srgb, var(--panel) 90%, transparent);
+    box-shadow: 0 10px 30px color-mix(in srgb, var(--season-shadow) 5%, transparent);
+  }
+
+  .entry-card {
+    position: relative;
+    display: grid;
+    gap: 0.8rem 2.5rem;
+    border-bottom: 1px solid var(--line);
+    padding: 1.4rem 1.3rem;
+  }
+
+  .entry-card:last-child { border-bottom: 0; }
+
+  .entry-card::before {
+    content: "";
+    position: absolute;
+    top: 1.45rem;
+    bottom: 1.45rem;
+    left: 0;
+    width: 3px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 42%, var(--line));
+    opacity: 0.65;
+  }
+
+  .entry-card__title {
+    color: var(--ink);
+    font-size: 1.08rem;
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .entry-card__body {
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 1.06rem;
+    line-height: 1.65;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid color-mix(in srgb, var(--accent) 12%, transparent);
+    border-radius: 999px;
+    padding: 0.18rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1.45;
+  }
+
+  .ledger-shell {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 1.1rem;
+    background: var(--panel);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--season-shadow) 6%, transparent);
+    scrollbar-width: thin;
+  }
+
+  .ledger {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .ledger th {
+    position: relative;
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--wash) 74%, var(--panel));
+    color: var(--accent-ink);
+    text-align: left;
+    white-space: nowrap;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+  }
+
+  .ledger td {
+    padding: 0.85rem 1.15rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+    color: var(--ink);
+    vertical-align: top;
+  }
+
+  .ledger tbody tr {
+    transition: background-color 0.15s ease;
+  }
+
+  .ledger tbody tr:hover {
+    background: color-mix(in srgb, var(--accent-soft) 45%, transparent);
+  }
+
+  .ledger tbody tr:last-child td { border-bottom: 0; }
+  .ledger .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .ledger .nowrap { white-space: nowrap; }
+  .ledger .wide { min-width: 16rem; }
+  .ledger-sticky th { position: sticky; top: 0; z-index: 1; }
+
   .btn {
     display: inline-flex;
-    min-height: 2.75rem;
+    min-height: 2.85rem;
     align-items: center;
-    padding: 0 1.25rem;
-    font-weight: 700;
-    border: 2px solid var(--ink);
-    border-radius: 0.375rem;
-    transition:
-      background-color 0.15s,
-      color 0.15s,
-      border-color 0.15s;
+    justify-content: center;
+    gap: 0.45rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line));
+    border-radius: 0.85rem;
+    padding: 0 1.15rem;
+    font-weight: 800;
+    transition: transform 0.16s ease, background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
   }
+
+  .btn:hover { transform: translateY(-1px); }
   .btn-solid {
-    background: var(--ink);
-    color: var(--paper);
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: 0 7px 18px color-mix(in srgb, var(--season-shadow) 18%, transparent);
   }
   .btn-solid:hover {
-    background: var(--accent-ink);
     border-color: var(--accent-ink);
-    color: var(--paper);
+    background: var(--accent-ink);
+    color: var(--on-accent);
+    box-shadow: 0 9px 22px color-mix(in srgb, var(--season-shadow) 24%, transparent);
   }
-  .btn-line:hover {
-    background: var(--accent-soft);
-  }
+  .btn-line { background: var(--panel); color: var(--ink); }
+  .btn-line:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
 
   .hatch {
     background-image: repeating-linear-gradient(
@@ -212,12 +857,37 @@ html[data-season="winter"] {
     left: -999px;
     top: 0;
   }
+
   .skip-link:focus {
     left: 1rem;
     top: 1rem;
     z-index: 100;
     padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
     background: var(--ink);
     color: var(--paper);
+  }
+}
+
+@media (min-width: 768px) {
+  .entry-card { grid-template-columns: 14rem minmax(0, 1fr); }
+}
+
+@media (max-width: 1023px) {
+  body::before {
+    top: 0;
+    right: -5rem;
+    font-size: 20rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -109,7 +109,7 @@ const sources = [
 export default function Home() {
   return (
     <div className="space-y-20">
-      <section className="max-w-3xl">
+      <section className="home-hero max-w-3xl">
         <h1 className="text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl">
           Dua tahun untuk menyelamatkan Leaf Valley
         </h1>
