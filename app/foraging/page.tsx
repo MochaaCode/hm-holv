@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { foragingBySeasonData } from "@/data/foraging";
-import { Facts, PageHeader, Section, Tag } from "@/Kit";
+import { Facts, PageHeader, Section, Tag } from "@/components/Kit";
 import GameImage from "@/components/GameImage";
 import Modal from "@/components/Modal";
 import SeasonSwitch from "@/components/SeasonSwitch";

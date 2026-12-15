@@ -1,5 +1,5 @@
 import { shopsData } from "@/data/shops";
-import { Entry, EntryList, Facts, PageHeader } from "@/Kit";
+import { Entry, EntryList, Facts, PageHeader } from "@/components/Kit";
 
 export default function ShopsPage() {
   return (

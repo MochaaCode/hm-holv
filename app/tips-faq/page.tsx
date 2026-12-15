@@ -1,5 +1,5 @@
 import { faqData, tipsData } from "@/data/tipsFaq";
-import { Entry, EntryList, PageHeader, Section } from "@/Kit";
+import { Entry, EntryList, PageHeader, Section } from "@/components/Kit";
 
 export default function TipsFaqPage() {
   return (

@@ -1,5 +1,5 @@
 import { bugsData, miniGamesData } from "@/data/activities";
-import { Entry, EntryList, Ledger, PageHeader, Section } from "@/Kit";
+import { Entry, EntryList, Ledger, PageHeader, Section } from "@/components/Kit";
 
 export default function ActivitiesPage() {
   return (

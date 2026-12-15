@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { cropsData } from "@/data/crops";
-import { Ledger, PageHeader } from "@/Kit";
+import { Ledger, PageHeader } from "@/components/Kit";
 import SeasonSwitch from "@/components/SeasonSwitch";
 import { SEASONS, growsIn, useSeason } from "@/lib/season";
 import { cn } from "@/lib/utils";
