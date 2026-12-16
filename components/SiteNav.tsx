@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { BookOpen, Leaf, Menu, Search, X } from "lucide-react";
+import { BookOpen, ClipboardList, Leaf, Menu, Search, X } from "lucide-react";
 import { NAV_GROUPS } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import SeasonSwitch from "./SeasonSwitch";
@@ -156,6 +156,24 @@ export default function SiteNav() {
                 >
                   <span className="nav-link__dot" aria-hidden="true" />
                   Beranda
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="nav-group__title">Personal space</h2>
+            <ul>
+              <li>
+                <Link
+                  href="/journal"
+                  onClick={close}
+                  aria-current={isActive("/journal") ? "page" : undefined}
+                  className={linkClass(isActive("/journal"))}
+                >
+                  <span className="nav-link__dot" aria-hidden="true" />
+                  <ClipboardList className="mr-2 size-4" />
+                  Player journal
                 </Link>
               </li>
             </ul>

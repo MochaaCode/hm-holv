@@ -62,3 +62,16 @@ Rasa terima kasih yang sebesar-besarnya kepada para kreator, penulis guide, dan 
    npm run dev
    ```
 5. Buka http://localhost:3000 melalui peramban webmu.
+
+
+
+================================================
+
+
+---
+
+## Player Journal (database-backed)
+
+The site includes an optional player journal at `/journal`. Public guide pages remain open, while personal ending progress, notes, and bookmarks are stored per account in Supabase.
+
+See [`UPGRADE-PHASE-3.md`](./UPGRADE-PHASE-3.md) for installation and deployment steps. The migration is in `supabase/migrations/202612150001_player_companion.sql`.
