@@ -13,7 +13,7 @@ function linkClass(active: boolean) {
 }
 
 export default function SiteNav() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
 
@@ -31,8 +31,19 @@ export default function SiteNav() {
     setQuery("");
   };
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = (href: string) => {
+    const current = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+
+    if (href === "/") return current === "/";
+
+    if (href === "/journal") {
+      return ["/journal", "/login", "/signup"].some(
+        (base) => current === base || current.startsWith(`${base}/`),
+      );
+    }
+
+    return current === href || current.startsWith(`${href}/`);
+  };
 
   const visibleGroups = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("id");
