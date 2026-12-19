@@ -13,13 +13,12 @@ import {
 const initialState: AuthActionState = {};
 
 export default function AuthForm({
-  defaultMode = "signin",
+  mode = "signin",
   verificationError = false,
 }: {
-  defaultMode?: "signin" | "signup";
+  mode?: "signin" | "signup";
   verificationError?: boolean;
 }) {
-  const [mode, setMode] = useState<"signin" | "signup">(defaultMode);
   const [email, setEmail] = useState("");
   const [signInState, signIn, signInPending] = useActionState(signInAction, initialState);
   const [signUpState, signUp, signUpPending] = useActionState(signUpAction, initialState);
@@ -54,10 +53,11 @@ export default function AuthForm({
           </p>
         ) : null}
 
-        <div className="auth-tabs" role="tablist" aria-label="Metode akun">
-          <button type="button" role="tab" aria-selected={mode === "signin"} onClick={() => setMode("signin")}>Masuk</button>
-          <button type="button" role="tab" aria-selected={mode === "signup"} onClick={() => setMode("signup")}>Daftar</button>
-        </div>
+        {/* Tab = navigasi sungguhan, jadi URL ikut berubah (/login ↔ /signup). */}
+        <nav className="auth-tabs" aria-label="Metode akun">
+          <Link href="/login" aria-current={mode === "signin" ? "page" : undefined}>Masuk</Link>
+          <Link href="/signup" aria-current={mode === "signup" ? "page" : undefined}>Daftar</Link>
+        </nav>
 
         <form action={mode === "signin" ? signIn : signUp} className="auth-form">
           {mode === "signup" ? (

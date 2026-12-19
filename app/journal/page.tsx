@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Database, ShieldCheck } from "lucide-react";
+import { redirect } from "next/navigation";
+import { ArrowLeft, Database } from "lucide-react";
 import { endingsData } from "@/data/eventsEndings";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
-import AuthForm from "@/components/journal/AuthForm";
 import JournalWorkspace from "@/components/journal/JournalWorkspace";
 
 export const metadata: Metadata = {
@@ -30,9 +30,8 @@ export default async function JournalPage({
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  if (!user) {
-    return <div className="space-y-4">{confirmationNotice}<AuthForm /><p className="text-center text-sm text-muted"><ShieldCheck className="mr-1 inline size-4" /> Progres hanya dapat dilihat oleh akun pemiliknya.</p></div>;
-  }
+  // Belum login → URL harus mencerminkan halaman yang tampil.
+  if (!user) redirect("/login");
 
   const [progressResult, notesResult, bookmarksResult, profileResult] = await Promise.all([
     supabase.from("player_ending_progress").select("ending_id,item_key,is_complete").eq("user_id", user.id),
